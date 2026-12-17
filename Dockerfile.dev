@@ -1,0 +1,7 @@
+# Dev/test toolbox (pytest + ruff) on the same Python as the services.
+FROM python:3.12-slim
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1
+WORKDIR /src
+COPY requirements-dev.txt .
+COPY services/mock-llm/requirements.txt services/mock-llm/requirements.txt
+RUN pip install -r requirements-dev.txt
